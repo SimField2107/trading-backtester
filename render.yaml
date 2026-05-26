@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: trading-backtester-api
+    runtime: python
+    plan: free
+    buildCommand: pip install uv && uv sync --no-dev
+    startCommand: uv run uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    rootDir: backend
+    envVars:
+      - key: CORS_ORIGINS
+        value: '["https://trading-backtester-ui.vercel.app"]'
+      - key: CACHE_DB_PATH
+        value: /tmp/cache.db
